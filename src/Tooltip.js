@@ -19,6 +19,12 @@ export function setupTooltip(planetMeshes, camera, renderer, scene) {
     const intersects = raycaster.intersectObjects(planetMeshes, true);
     if (intersects.length > 0) {
       const obj = intersects[0].object;
+
+      if (obj.userData && obj.userData.isOrbit){
+        tooltip.style.display = "none";
+        return;
+      }
+
       tooltip.style.left = event.clientX + 15 + "px";
       tooltip.style.top = event.clientY - 10 + "px";
       tooltip.innerHTML = `<b>${obj.userData.name}</b><br>Radius: ${obj.userData.radius}<br>Distance: ${obj.userData.distance}`;

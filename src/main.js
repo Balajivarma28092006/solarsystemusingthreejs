@@ -25,6 +25,9 @@ function animate() {
     planet.position.x = Math.sin(planet.rotation.y) * planet.userData.distance;
     planet.position.z = Math.cos(planet.rotation.y) * planet.userData.distance;
     planet.children.forEach((moon, j) => {
+      // Skip orbit helpers (they are LineLoop objects tagged with isOrbit)
+      if (moon.userData && moon.userData.isOrbit) return;
+
       moon.rotation.y += moon.userData.speed;
       moon.position.x = Math.sin(moon.rotation.y) * moon.userData.distance;
       moon.position.z = Math.cos(moon.rotation.y) * moon.userData.distance;

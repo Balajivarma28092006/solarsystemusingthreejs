@@ -13,6 +13,7 @@ export function setupOrbits(scene, planetMeshes) {
       opacity: 0.8,
       linewidth: 2,
       depthWrite: false, // make sure orbits always visible above meshes
+      depthTest: false, // draw on top so small moon orbits aren't hidden by planet geometry
     });
 
     const line = new THREE.LineLoop(geometry, material);
@@ -24,16 +25,16 @@ export function setupOrbits(scene, planetMeshes) {
     const planetOrbit = createOrbitLine(planet.userData.distance, 0xffffff, 1);
     planetOrbit.position.set(0, 0, 0);
     scene.add(planetOrbit);
-    console.log(planet)
     // Moon orbits around their planet
     planet.children.forEach(moon => {
       const moonOrbit = createOrbitLine(
         moon.userData.distance, // make orbits bigger and visible
-        0x00aaff, 1
+        0xffffff, 1
       );
-      console.log(moonOrbit);
       moonOrbit.position.set(0, 0, 0);
       moonOrbit.renderOrder = 999; // force on top
+      // Tag orbit so other logic (e.g. animation) can skip it
+      moonOrbit.userData.isOrbit = true;
       planet.add(moonOrbit);
     });
   });
