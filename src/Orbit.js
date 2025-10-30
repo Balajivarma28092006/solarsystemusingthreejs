@@ -34,7 +34,7 @@ export function setupOrbits(scene, planetMeshes) {
       moonOrbit.position.set(0, 0, 0);
       moonOrbit.renderOrder = 999; // force on top
       // Tag orbit so other logic (e.g. animation) can skip it
-      moonOrbit.userData = { isOrbit: true };
+      moonOrbit.userData.isOrbit = true;
       planet.add(moonOrbit);
     });
   });
